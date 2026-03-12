@@ -1,5 +1,3 @@
-Welcome to the technical-docs wiki!
-
 # Install K3s cluster
 `curl -sfL https://get.k3s.io | sh -s - --disable traefik`
 
