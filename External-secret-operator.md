@@ -6,11 +6,11 @@
 ```
  helm install external-secrets external-secrets/external-secrets     --namespace external-secrets     --create-namespace     --set installCRDs=true     --wait
  ```
- ##Get OIDC Issuer URL from AKS Cluster
+ ### Get OIDC Issuer URL from AKS Cluster
 ```    
  AKS_OIDC_ISSUER="$(az aks show -n $AKS_CLUSTER_NAME -g $RG --query "oidcIssuerProfile.issuerUrl" -otsv)"
 ```
-##Create Federated Identity Credential for the User Assigned Managed Identity
+###Create Federated Identity Credential for the User Assigned Managed Identity
 ```
 az identity federated-credential create --name "eso-federation" \
     --identity-name $IDENTITY_NAME \
@@ -19,7 +19,7 @@ az identity federated-credential create --name "eso-federation" \
     --subject system:serviceaccount:${APP_NAMESPACE}:${SA_NAME} \
     --audience api://AzureADTokenExchange
 ```
-##Create Kubernetes Service Account with annotation for Azure Workload Identity
+###Create Kubernetes Service Account with annotation for Azure Workload Identity
 ```
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
