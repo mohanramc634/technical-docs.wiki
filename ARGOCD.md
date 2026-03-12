@@ -17,7 +17,7 @@ Welcome to the technical-docs wiki!
 `kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d; echo`
 
 
-### # Create a Helm chart for the whoami application and package it and push it to GitHub Container Registry:
+### Create a Helm chart for the whoami application and package it and push it to GitHub Container Registry:
 `helm registry login ghcr.io -u mohanramc634@gmail.com`
 
 `helm push myapp-0.2.0.tgz oci://ghcr.io/mohanramc634/charts`
@@ -26,8 +26,11 @@ Welcome to the technical-docs wiki!
 
 
 
-### Login to Argo CD and add the cluster:
+### Login to Argo CD and add the repo and cluster:
 `argocd login 172.26.191.177 --username admin --password <password> --insecure`
+
+`argocd --name myapprepo repo add ghcr.io/mohanramc634/charts/myapp --type helm --enable-oci --username mohanramc634@gmail.com  --password <passwd>`
+
 
 `argocd cluster add akscluster-admin --name aks`
 
