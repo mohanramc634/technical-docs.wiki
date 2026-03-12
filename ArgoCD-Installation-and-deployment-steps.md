@@ -1,7 +1,7 @@
 # Install K3s cluster
 `curl -sfL https://get.k3s.io | sh -s - --disable traefik`
 
-### ## # Install Argo CD in the cluster:
+### Install Argo CD in the cluster:
 `kubectl create namespace argocd`
 
 `kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml`
