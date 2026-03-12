@@ -12,7 +12,8 @@ Welcome to the technical-docs wiki!
 <img width="829" height="71" alt="image" src="https://github.com/user-attachments/assets/da334437-640a-4139-8c1e-003c22b3b363" />
 
 
-###Get the initial admin password for Argo CD:
+### Get the initial admin password for Argo CD:
+
 `kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d; echo`
 
 
