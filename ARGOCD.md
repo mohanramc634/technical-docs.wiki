@@ -8,6 +8,12 @@ Welcome to the technical-docs wiki!
 
 `kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml`
 
+### Modify the svc to loadbalancer 
+<img width="829" height="71" alt="image" src="https://github.com/user-attachments/assets/da334437-640a-4139-8c1e-003c22b3b363" />
+
+
+###Get the initial admin password for Argo CD:
+`kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d; echo`
 
 
 ### # Create a Helm chart for the whoami application and package it and push it to GitHub Container Registry:
@@ -23,6 +29,39 @@ Welcome to the technical-docs wiki!
 `argocd login 172.26.191.177 --username admin --password <password> --insecure`
 
 `argocd cluster add akscluster-admin --name aks`
+
+
+
+### Application
+
+```yaml
+
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: myapp
+spec:
+  destination:
+    namespace: default
+    server: https://kubernetes.default.svc
+  source:
+    path: .
+    repoURL: oci://ghcr.io/mohanramc634/charts/myapp
+    targetRevision: 0.1.0
+    helm:
+      valueFiles:
+        - values.yaml
+      parameters:
+        - name: replicaCount
+          value: '2'
+  sources: []
+  project: default
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: false
+      enabled: true
+```
 
 ### Application set
 
