@@ -70,11 +70,38 @@ spec:
         namespace: external-secrets
 EOF
 ```
+### Secret store creation using service principal
+
+```
+kubectl create secret  azure-store-spn-secret --from-literal=ClientID=5fa75bfb-c87c-4e87-ac65-0956c9b324a4 --from-literal=ClientSecret=~848Q~acO1.Sfh6nx4TfFF.A3q1a-I~XTYgk9dps
+
+cat <<EOF | kubectl apply -f -
+apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata:
+  name: azure-store-spn-secret
+spec:
+  provider:
+    azurekv:
+      # Azure tenant ID, see: https://docs.microsoft.com/en-us/azure/active-directory/fundamentals/active-directory-how-to-find-tenant
+      tenantId: "30fe8ff1-adc6-444d-ba94-1238894df42c"
+      # URL of your Key Vault instance, see: https://docs.microsoft.com/en-us/azure/key-vault/general/about-keys-secrets-certificates
+      vaultUrl: "https://eso-db-key.vault.azure.net/"
+      authSecretRef:
+        # Reference to Kubernetes Secret name containing the Service Principal client ID under the key `ClientID`
+        clientId:
+          name: azure-secret-spn
+          key: ClientID
+        # Reference to Kubernetes Secret name containing the Service Principal client secret under the key `ClientSecret`
+        clientSecret:
+          name: azure-secret-spn
+          key: ClientSecret
+EOF
+```
 ### check the status of the ClusterSecretStore
-root@DESKTOP-CGG7PF0:~# kubectl get clustersecretstore
-NAME                   AGE   STATUS   CAPABILITIES   READY
-azure-keyvault-store   8s    Valid    ReadWrite      True
-root@DESKTOP-CGG7PF0:~#
+
+<img width="622" height="80" alt="image" src="https://github.com/user-attachments/assets/ca21fd57-c75b-46c2-a16d-7472582f8951" />
+
 
 ### Create an ExternalSecret to sync secrets from Key Vault into a Kubernetes Secret
 ```
