@@ -5,7 +5,7 @@
 ```
 ### Install External Secrets Operator
 ```
- helm install external-secrets external-secrets/external-secrets     --namespace external-secrets     --create-namespace     --set installCRDs=true     --wait
+ helm install external-secrets external-secrets/external-secrets --namespace external-secrets --create-namespace --set installCRDs=true --wait
  ```
  ### Get OIDC Issuer URL from AKS Cluster
 ```    
