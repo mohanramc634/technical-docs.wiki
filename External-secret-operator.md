@@ -106,7 +106,6 @@ EOF
 ### Create an ExternalSecret to sync secrets from Key Vault into a Kubernetes Secret
 ```
 kubectl create namespace demo-app
-
 ```
 ```
 cat <<EOF | kubectl apply -f -
