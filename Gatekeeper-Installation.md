@@ -129,7 +129,7 @@ spec:
   parameters:
     message: "All pods must have label of key `51836` regardless of the label's value"
     labels:
-      - key: "51836"
+      - key: "env"
 ```     
 ```
 kubectl run nginx \
