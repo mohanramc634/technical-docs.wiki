@@ -73,7 +73,7 @@ EOF
 ### Secret store creation using service principal
 
 ```
-kubectl create secret  azure-store-spn-secret --from-literal=ClientID=5fa75bfb-c87c-4e87-ac65-0956c9b324a4 --from-literal=ClientSecret=~848Q~acO1.Sfh6nx4TfFF.A3q1a-I~XTYgk9dps
+kubectl create secret  azure-store-spn-secret --from-literal=ClientID=<clientid> --from-literal=ClientSecret=<secret>
 
 cat <<EOF | kubectl apply -f -
 apiVersion: external-secrets.io/v1
