@@ -28,7 +28,8 @@ kubectl get pods -n gatekeeper-system
 ```
 kubectl get validatingwebhookconfigurations
 ```
-
+### refer to below library for policy
+https://open-policy-agent.github.io/gatekeeper-library/website/
 ### create constrainttemplate
 ```
 apiVersion: templates.gatekeeper.sh/v1
@@ -136,4 +137,9 @@ kubectl run nginx \
   --image=nginx \
   --labels="env=production" \
   -n default
+```
+
+### check audit results
+```
+kubectl get k8srequiredlabels require-env-label -o yaml
 ```
