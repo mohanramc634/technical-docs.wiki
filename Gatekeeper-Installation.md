@@ -29,7 +29,7 @@ kubectl get pods -n gatekeeper-system
 kubectl get validatingwebhookconfigurations
 ```
 
-
+### create constrainttemplate
 ```
 apiVersion: templates.gatekeeper.sh/v1
 kind: ConstraintTemplate
@@ -111,7 +111,7 @@ spec:
             }
 ```
 
-constraint
+### create constraint
 
 ```
 apiVersion: constraints.gatekeeper.sh/v1beta1
