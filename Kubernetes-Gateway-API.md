@@ -18,6 +18,30 @@ cd istio-*
 export PATH=$PWD/bin:$PATH
 istioctl install --set profile=minimal -y
 ```
+or
+```
+### nginx fabric
+helm install ngf oci://ghcr.io/nginx/charts/nginx-gateway-fabric \
+  --create-namespace -n nginx-gateway
+```
+or
+### envoyproxy
+```
+helm install eg oci://docker.io/envoyproxy/gateway-helm \
+  --version v1.3.0 \
+  -n envoy-gateway-system --create-namespace
+```
+
+or
+### trafeik
+```
+# Using Helm (Gateway API support is built-in)
+helm repo add traefik https://traefik.github.io/charts
+helm repo update
+helm install traefik traefik/traefik \
+  --set experimental.kubernetesGateway.enabled=true \
+  -n c--create-namespace
+```
 ###  Check that the controller created a GatewayClass
 
 ```
