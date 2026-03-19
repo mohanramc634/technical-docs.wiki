@@ -58,7 +58,7 @@ spec:
           from: Same          # Only routes from this namespace
 EOF
 ```
-
+```
 <html>
 <body>
 <!--StartFragment-->
@@ -71,5 +71,6 @@ Selector | Only Routes from namespaces matching a label selector can attach
 <!--EndFragment-->
 </body>
 </html>
+```
 ### verify its running
  kubectl get gateway.gateway.networking.k8s.io/my-gateway
