@@ -108,3 +108,25 @@ spec:
       targetPort: 5678
 EOF
 ```
+
+```
+cat <<EOF |kubectl apply -f-
+# httproute.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: sample-route
+  namespace: gateway
+spec:
+  parentRefs:
+    - name: my-gateway      # Reference the Gateway created in Step 6
+  hostnames:
+    - "ram.172.26.191.177.sslip.io"             # Match this hostname
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: sample-app      # Route to this Service
+          port: 80
