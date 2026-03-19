@@ -131,3 +131,40 @@ spec:
         - name: sample-app      # Route to this Service
           port: 80
 EOF
+
+### Generate a self-signed certificate (for testing)
+
+```
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+  -keyout tls.key -out tls.crt \
+  -subj "/CN=ram.172.26.191.177.sslip.io"
+
+# Create the Kubernetes secret
+kubectl create secret tls my-tls-secret --cert=tls.crt --key=tls.key
+```
+
+```
+cat <<EOF |kubectl apply -f-
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: my-gateway
+spec:
+  gatewayClassName: istio-class
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+    - name: https
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: my-tls-secret
+      allowedRoutes:
+        namespaces:
+          from: Same
+EOF
+```
+
