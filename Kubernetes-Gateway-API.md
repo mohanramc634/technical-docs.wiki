@@ -37,3 +37,24 @@ spec:
   controllerName: istio.io/gateway-controller
 EOF
 ```
+
+### Create a gateway
+```
+cat <<EOF |kubectl apply -f-
+# gateway.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: my-gateway
+  namespace: gateway
+spec:
+  gatewayClassName: istio-class   # Use the GatewayClass from your controller
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: Same          # Only routes from this namespace
+EOF
+```
