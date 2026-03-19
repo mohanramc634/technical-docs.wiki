@@ -58,3 +58,5 @@ spec:
           from: Same          # Only routes from this namespace
 EOF
 ```
+### verify its running
+ kubectl get gateway.gateway.networking.k8s.io/my-gateway
