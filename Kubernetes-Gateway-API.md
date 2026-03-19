@@ -131,7 +131,7 @@ spec:
         - name: sample-app      # Route to this Service
           port: 80
 EOF
-
+```
 ### Generate a self-signed certificate (for testing)
 
 ```
@@ -142,6 +142,8 @@ openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
 # Create the Kubernetes secret
 kubectl create secret tls my-tls-secret --cert=tls.crt --key=tls.key
 ```
+
+### Gateway for tls cert
 
 ```
 cat <<EOF |kubectl apply -f-
