@@ -67,3 +67,44 @@ Selector | Only Routes from namespaces matching a label selector can attach
 `````
 ### verify its running
  kubectl get gateway.gateway.networking.k8s.io/my-gateway
+
+
+```
+cat <<EOF |kubectl apply -f -
+# sample-app.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sample-app
+  namespace: gateway
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: sample-app
+  template:
+    metadata:
+      labels:
+        app: sample-app
+    spec:
+      containers:
+        - name: app
+          image: hashicorp/http-echo:latest
+          args:
+            - "-text=Hello from Gateway API!"
+          ports:
+            - containerPort: 5678
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sample-app
+  namespace: gateway
+spec:
+  selector:
+    app: sample-app
+  ports:
+    - port: 80
+      targetPort: 5678
+EOF
+```
