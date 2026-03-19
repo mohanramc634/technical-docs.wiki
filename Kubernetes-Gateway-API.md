@@ -170,3 +170,5 @@ spec:
 EOF
 ```
 
+curl -v --cacert tls.crt https://ram.172.26.191.177.sslip.io
+
