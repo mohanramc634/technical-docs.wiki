@@ -130,3 +130,4 @@ spec:
       backendRefs:
         - name: sample-app      # Route to this Service
           port: 80
+EOF
