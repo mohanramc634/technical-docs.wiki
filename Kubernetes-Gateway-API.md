@@ -32,7 +32,7 @@ cat <<EOF | kubectl apply -f -
 apiVersion: gateway.networking.k8s.io/v1
 kind: GatewayClass
 metadata:
-  name: my-gateway-class
+  name: istio-class
 spec:
   controllerName: istio.io/gateway-controller
 EOF
