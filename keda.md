@@ -10,8 +10,10 @@ helm install keda kedacore/keda \
 # Step 3 — Verify it's running (you should see 2 pods)
 kubectl get pods -n keda
 
+# Rabbitmq deployment
 
-root@DESKTOP-CGG7PF0:~/rabbitmq.yml# cat rabbitmq.yml scaledobject.yml secret.yml worker.yml
+
+```
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -47,7 +49,9 @@ spec:
             limits:
               cpu: "500m"
               memory: "512Mi"
----
+```
+# Service
+```
 apiVersion: v1
 kind: Service
 metadata:
@@ -63,6 +67,9 @@ spec:
     - name: management
       port: 15672
       targetPort: 15672
+```
+# ScaledObject
+```
 apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
 metadata:
@@ -84,7 +91,9 @@ spec:
         queueLength: "5"          # 1 pod per 5 messages in queue
       authenticationRef:
         name: rabbitmq-trigger-auth   # references the TriggerAuthentication below
----
+```
+# TriggerAuthentication
+```
 apiVersion: keda.sh/v1alpha1
 kind: TriggerAuthentication
 metadata:
@@ -95,9 +104,10 @@ spec:
     - parameter: host
       name: rabbitmq-secret
       key: host
----
+```
 # rabbitmq-secret.yaml
 
+```
 apiVersion: v1
 kind: Secret
 metadata:
@@ -106,7 +116,10 @@ metadata:
 type: Opaque
 stringData:
   host: "amqp://admin:admin123@rabbitmq.default.svc.cluster.local:5672/"
----
+```
+# queue-worker-deployment
+
+```
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -134,3 +147,4 @@ spec:
                 echo "Processing..."
                 sleep 5
               done
+```
