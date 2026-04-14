@@ -1,0 +1,1 @@
+https://keda.sh/docs/2.19/scalers
