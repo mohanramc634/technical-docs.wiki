@@ -12,7 +12,6 @@ kubectl get pods -n keda
 
 # Rabbitmq deployment
 
-
 ```
 apiVersion: apps/v1
 kind: Deployment
