@@ -1,9 +1,8 @@
 # Install ARC controller (uses GitHub's OCI Helm registry)
 NAMESPACE="arc-system"
-helm install arc \
-  --namespace "${NAMESPACE}" \
-  --create-namespace \
-  oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set-controller
+```
+helm install arc --namespace "${NAMESPACE}" --create-namespace oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set-controller
+```
 
 # Verify ARC controller pod
 kubectl get pods -n arc-system
