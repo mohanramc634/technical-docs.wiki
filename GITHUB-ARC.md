@@ -14,12 +14,13 @@ kubectl create secret generic gh-app-secret   --namespace arc-runners   --from-l
 
 
 # runner-scale-set-values.yaml
+```
 githubConfigUrl: "https://github.com/mohanramc634/petclinic" # org-level runners
 githubConfigSecret: gh-app-secret               # swap from gh-pat-secret
 
 minRunners: 0
 maxRunners: 5
 runnerScaleSetName: "petclinic-runner"
-
+```
 # step 5 - install runner
 helm upgrade --install petclinic-runner   --namespace arc-runners   oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set   -f values.yml
