@@ -24,3 +24,7 @@ runnerScaleSetName: "petclinic-runner"
 ```
 # step 5 - install runner
 helm upgrade --install petclinic-runner   --namespace arc-runners   oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set   -f values.yml
+
+```
+kubectl create secret docker-registry ghcr-pull-secret   --namespace arc-runners   --docker-server=ghcr.io   --docker-username=mohanramc634   --docker-password=xyz
+```
