@@ -88,6 +88,7 @@ spec:
 ### openai modelconfig
 
 ```
+```
 # Azure OpenAI ModelConfig Example
 # All supported options for Azure OpenAI provider
 apiVersion: kagent.dev/v1alpha2
@@ -153,6 +154,7 @@ spec:
     apiVersion: "2024-02-15-preview"
 
 ---
+```
 ```
 # Azure OpenAI with Azure AD authentication
 apiVersion: kagent.dev/v1alpha2
