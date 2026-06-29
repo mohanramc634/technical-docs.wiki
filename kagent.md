@@ -1,12 +1,12 @@
 kagent installation
-kagent Helm chart Custom Resource Definitions (CRDs)
+### # kagent Helm chart Custom Resource Definitions (CRDs)
 ```
 helm install kagent-crds oci://ghcr.io/kagent-dev/kagent/helm/kagent-crds \
   --namespace kagent \
   --version 0.7.7 \
   --create-namespace
 ```
-helm installation
+### # helm installation
 ```
 helm install kagent oci://ghcr.io/kagent-dev/kagent/helm/kagent \
 --namespace kagent \
