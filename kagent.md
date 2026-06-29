@@ -6,13 +6,38 @@ helm install kagent-crds oci://ghcr.io/kagent-dev/kagent/helm/kagent-crds \
   --version 0.7.7 \
   --create-namespace
 ```
-### # helm installation
+### helm installation
 ```
 helm install kagent oci://ghcr.io/kagent-dev/kagent/helm/kagent \
 --namespace kagent \
 --version 0.7.7 \
 --set providers.default=openAI \
 --set providers.openAI.apiKey=$OPENAI_API_KEY
+```
+
+### model config
+
+```
+apiVersion: kagent.dev/v1alpha2
+kind: ModelConfig
+metadata:
+  name: default-model-config
+  namespace: kagent
+  labels:
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    meta.helm.sh/release-name: kagent
+    meta.helm.sh/release-namespace: kagent
+spec:
+  # TODO: Fill in the name of the secret you created (kagent-openai)
+  apiKeySecret: ""
+  # TODO: Fill in the key name from the secret (OPENAI_API_KEY)
+  apiKeySecretKey: ""
+  model: "openai/gpt-4.1-mini"
+  provider: OpenAI
+  openAI:
+    # TODO: Fill in the base URL from $OPENAI_API_BASE environment variable
+    baseUrl: ""      
 ```
 
 
