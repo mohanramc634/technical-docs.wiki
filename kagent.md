@@ -15,6 +15,49 @@ helm install kagent oci://ghcr.io/kagent-dev/kagent/helm/kagent \
 --set providers.openAI.apiKey=$OPENAI_API_KEY
 ```
 
+#minimal
+
+```
+# Minimal values for a slim Kagent installation
+# - Disables all agents
+# - Keeps KMCP disabled
+# - Keeps kagent-tools disabled
+
+agents:
+  argo-rollouts-agent:
+    enabled: false
+  cilium-debug-agent:
+    enabled: false
+  cilium-manager-agent:
+    enabled: false
+  cilium-policy-agent:
+    enabled: false
+  helm-agent:
+    enabled: false
+  istio-agent:
+    enabled: false
+  k8s-agent:
+    enabled: false
+  kgateway-agent:
+    enabled: false
+  observability-agent:
+    enabled: false
+  promql-agent:
+    enabled: false
+
+kmcp:
+  enabled: false
+
+kagent-tools:
+  enabled: false
+
+tools:
+  grafana-mcp:
+    enabled: false
+  querydoc:
+    enabled: false
+```
+
 ### model config
 
 ```
@@ -30,19 +73,63 @@ metadata:
     meta.helm.sh/release-namespace: kagent
 spec:
   # TODO: Fill in the name of the secret you created (kagent-openai)
-  apiKeySecret: ""
+  apiKeySecret: kagent-openai
   # TODO: Fill in the key name from the secret (OPENAI_API_KEY)
-  apiKeySecretKey: ""
+  apiKeySecretKey: OPENAI_API_KEY
   model: "openai/gpt-4.1-mini"
   provider: OpenAI
   openAI:
     # TODO: Fill in the base URL from $OPENAI_API_BASE environment variable
-    baseUrl: ""      
+    baseUrl: "https://api.openai.com/v1"      
+```
+# anthpropic modelconfig
+
+```
+# Minimal values for a slim Kagent installation
+# - Disables all agents
+# - Keeps KMCP disabled
+# - Keeps kagent-tools disabled
+
+agents:
+  argo-rollouts-agent:
+    enabled: false
+  cilium-debug-agent:
+    enabled: false
+  cilium-manager-agent:
+    enabled: false
+  cilium-policy-agent:
+    enabled: false
+  helm-agent:
+    enabled: false
+  istio-agent:
+    enabled: false
+  k8s-agent:
+    enabled: false
+  kgateway-agent:
+    enabled: false
+  observability-agent:
+    enabled: false
+  promql-agent:
+    enabled: false
+
+kmcp:
+  enabled: false
+
+kagent-tools:
+  enabled: false
+
+tools:
+  grafana-mcp:
+    enabled: false
+  querydoc:
+    enabled: false
 ```
 create secret
 ```
 kubectl create secret generic kagent-openai --namespace=kagent --from-literal=OPENAI_API_KEY="$OPENAI_API_KEY"
 ```
+
+`
 
 <img width="1152" height="678" alt="image" src="https://github.com/user-attachments/assets/d3d55d6e-70ed-4bcd-a554-68ea712aeaaf" />
 
