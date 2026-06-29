@@ -124,6 +124,51 @@ tools:
   querydoc:
     enabled: false
 ```
+#Enable few tools
+
+```
+agents:
+  argo-rollouts-agent:
+    enabled: false
+  cilium-debug-agent:
+    enabled: false
+  cilium-manager-agent:
+    enabled: false
+  cilium-policy-agent:
+    enabled: false
+  helm-agent:
+    enabled: false
+  istio-agent:
+    enabled: false
+  k8s-agent:
+    enabled: false
+  kgateway-agent:
+    enabled: false
+  observability-agent:
+    enabled: false
+  promql-agent:
+    enabled: false
+
+kmcp:
+  enabled: false
+
+kagent-tools:
+  enabled: true
+
+tools:
+  grafana-mcp:
+    enabled: false
+  querydoc:
+    enabled: false
+
+ui:
+ service:
+   type: NodePort
+   ports:
+    port: 8080
+    targetPort: 8080
+```
+```
 create secret
 ```
 kubectl create secret generic kagent-openai --namespace=kagent --from-literal=OPENAI_API_KEY="$OPENAI_API_KEY"
