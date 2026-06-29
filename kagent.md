@@ -190,6 +190,7 @@ spec:
     maxTokens: 1000
 
 ```
+```
 # Minimal values for a slim Kagent installation
 # - Disables all agents
 # - Keeps KMCP disabled
