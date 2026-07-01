@@ -504,9 +504,28 @@ spec:
        API_KEY: "your-api-key-here"
   transportType: "stdio"
 ```
+# AWS Model Config
 
-
-`
+```
+apiVersion: kagent.dev/v1alpha1
+kind: MCPServer
+metadata:
+  name: awslabs-well-architected-security-mcp-server
+  namespace: kagent
+spec:
+  deployment:
+    args:
+    - awslabs.well-architected-security-mcp-server
+    cmd: uvx
+    env:
+      AWS_ACCESS_KEY_ID: 
+      AWS_REGION: us-east-1
+      AWS_SECRET_ACCESS_KEY: 
+    image: ghcr.io/astral-sh/uv:debian
+    port: 3000
+  stdioTransport: {}
+  transportType: stdio
+```
 
 <img width="1152" height="678" alt="image" src="https://github.com/user-attachments/assets/d3d55d6e-70ed-4bcd-a554-68ea712aeaaf" />
 
