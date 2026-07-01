@@ -486,6 +486,26 @@ create secret
 kubectl create secret generic kagent-openai --namespace=kagent --from-literal=OPENAI_API_KEY="$OPENAI_API_KEY"
 ```
 
+# MCP SERVER
+
+```
+apiVersion: kagent.dev/v1alpha1
+kind: MCPServer
+metadata:
+  name: example-mcp-server
+  namespace: kagent
+spec:
+  deployment:
+    image: ghcr.io/example/mcp-server:latest
+    port: 3000
+    cmd: "python"
+    args: ["src/main.py"]
+    env:
+       API_KEY: "your-api-key-here"
+  transportType: "stdio"
+```
+
+
 `
 
 <img width="1152" height="678" alt="image" src="https://github.com/user-attachments/assets/d3d55d6e-70ed-4bcd-a554-68ea712aeaaf" />
