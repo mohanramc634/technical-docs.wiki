@@ -480,8 +480,8 @@ ui:
     port: 8080
     targetPort: 8080
 ```
-```
-create secret
+
+# Create secret
 ```
 kubectl create secret generic kagent-openai --namespace=kagent --from-literal=OPENAI_API_KEY="$OPENAI_API_KEY"
 ```
