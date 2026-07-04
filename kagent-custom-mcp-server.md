@@ -18,7 +18,7 @@ kmcp build --project-dir ./my-mcp-server -t myregistry/mcp-server:v1
 kmcp deploy --file my-mcp-server/kmcp.yaml --image myregistry/mcp-server:v1
 ```
 
-# run inspector
+### MCP Inspector is a debugging and testing tool that provides a visual interface to interact with MCP servers - think of it as Postman for MCP servers!
 
 ```
 #!/bin/bash
