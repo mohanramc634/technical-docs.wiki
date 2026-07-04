@@ -614,7 +614,7 @@ spec:
         kind: MCPServer
         name: awslabs-aws-pricing-mcp-server-latest
         toolNames:
-        - 
+        - "*"
       type: McpServer
   description: aws price checker api
   type: Declarative
